@@ -106,6 +106,36 @@ a { color: inherit; text-decoration: none; }
 .voyage-track { height: 10px; background: rgba(255,255,255,0.18); border-radius: 6px; overflow: hidden; margin-top: 8px; }
 .voyage-fill { height: 100%; background: linear-gradient(90deg, var(--amber), #fff); border-radius: 6px; transition: width .4s ease; }
 
+/* ---- Voyage ticks + flag line ---- */
+.voyage-track { position: relative; }
+.voyage-tick { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.55); }
+.voyage-flag { font-family: var(--mono); font-size: 11.5px; color: var(--amber); margin-top: 8px; line-height: 1.5; }
+
+/* ---- Voyage Map: one shipping lane per deck + dot chart ---- */
+.map-card { background: var(--card); border-radius: 10px; padding: 14px 14px 12px; border: 1px solid rgba(14,42,69,0.10); box-shadow: 0 2px 10px rgba(14,42,69,0.10); }
+.map-near { background: var(--nudge-bg); color: var(--nudge-ink); border: 1px dashed var(--amber-dark); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+.map-near strong { color: var(--ink); }
+.lane { margin-top: 14px; }
+.lane:first-of-type { margin-top: 0; }
+.lane-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; color: var(--teal); }
+.lane-head .togo { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--amber-dark); white-space: nowrap; }
+.lane-head .togo.fin { color: var(--success); }
+.lane-sea { position: relative; height: 34px; margin: 4px 16px 0 8px; }
+.lane-line { position: absolute; left: 0; right: 0; top: 20px; border-top: 3px dashed rgba(14,42,69,0.28); }
+.lane-done { position: absolute; left: 0; top: 19px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--amber), var(--amber-dark)); transition: width .4s ease; }
+.lane-tick { position: absolute; top: 15px; width: 2px; height: 13px; background: rgba(14,42,69,0.25); }
+.lane-ship { position: absolute; top: 0; font-size: 24px; line-height: 1; transform: translateX(-50%); transition: left .4s ease; }
+.lane-flag { position: absolute; right: -14px; top: 3px; font-size: 20px; line-height: 1; }
+.lane-count { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.dots-title { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 18px 0 8px; }
+.dot-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; }
+.dot-label { width: 26px; flex-shrink: 0; font-size: 18px; line-height: 1; }
+.dot-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.pdot { width: 11px; height: 11px; border-radius: 3px; background: #E3DDC9; border: 1px solid rgba(14,42,69,0.12); }
+.pdot.on { background: var(--success); border-color: var(--success); }
+.pdot.half { background: linear-gradient(90deg, var(--success) 50%, #E3DDC9 50%); }
+.map-note { font-size: 11.5px; color: var(--ink-soft); margin-top: 12px; line-height: 1.5; }
+
 /* ---- Mission cards ---- */
 .missions { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .mission-card {
@@ -266,6 +296,55 @@ a { color: inherit; text-decoration: none; }
 .fleet-sub { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.45; }
 .fleet-card .mission-visits { margin-top: 6px; display: block; }
 
+/* ---- Short hub: compact header, folds, deck rows ---- */
+.hdr { padding: 14px 20px 14px; }
+.hdr-title { font-size: 21px; margin-top: 4px; }
+.hdr-sub { margin-top: 4px; }
+.wild-face { min-height: 96px; padding: 12px; }
+.wild-card { padding: 12px; }
+.section { padding-top: 14px; }
+.voyage-card { padding: 12px 16px; }
+.fold { margin: 14px 16px 0; background: var(--card); border-radius: 10px; border: 1px solid rgba(14,42,69,0.10); box-shadow: 0 2px 10px rgba(14,42,69,0.08); }
+.fold > summary {
+  list-style: none; cursor: pointer; min-height: 52px; padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold-ico { font-size: 22px; flex-shrink: 0; }
+.fold-text { flex: 1; min-width: 0; }
+.fold-title { font-family: var(--mono); font-weight: 700; font-size: 13.5px; color: var(--teal); }
+.fold-sum { font-size: 12px; color: var(--ink-soft); margin-top: 2px; line-height: 1.4; }
+.fold-arrow { font-family: var(--mono); font-size: 18px; color: var(--amber-dark); transition: transform .2s; }
+.fold[open] > summary .fold-arrow { transform: rotate(90deg); }
+.fold-body { padding: 0 14px 14px; }
+.fold-body > .ship-card, .fold-body > .map-card, .fold-body > .log-card { margin-top: 0; }
+.fold-body .map-card, .fold-body .log-card { box-shadow: none; border: none; padding: 0; }
+.fold-sub { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 0 8px; }
+.deck-list { display: flex; flex-direction: column; gap: 8px; }
+[hidden] { display: none !important; }
+.deck-row { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 10px; padding: 10px 12px; border: 1px solid rgba(14,42,69,0.10); box-shadow: 0 2px 8px rgba(14,42,69,0.08); min-height: 64px; }
+.deck-emoji { font-size: 24px; width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 8px; border: 1px dashed var(--amber-dark); }
+.deck-info { flex: 1; min-width: 0; }
+.deck-name { font-family: var(--mono); font-weight: 700; font-size: 13.5px; color: var(--teal); line-height: 1.25; }
+.deck-meta { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+.deck-bar { height: 5px; background: #E3DDC9; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.deck-bar i { display: block; height: 100%; background: var(--success); border-radius: 3px; }
+.deck-go { flex-shrink: 0; min-height: 44px; min-width: 64px; display: flex; align-items: center; justify-content: center; background: var(--teal); color: #fff; font-weight: 700; font-size: 13.5px; border-radius: 8px; padding: 0 12px; }
+.deck-go:active { opacity: .9; }
+.deck-more { width: 100%; min-height: 44px; margin-top: 8px; border-radius: 8px; border: 2px dashed var(--amber-dark); background: transparent; color: var(--nudge-ink); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.fold-body .foot-note { margin: 0; text-align: left; }
+
+/* ---- Wild card: porthole + ship's wheel ---- */
+.wild-emoji { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px;
+  background: radial-gradient(circle at 50% 40%, #16406a 0%, #0b2237 75%); border: 4px solid var(--amber);
+  box-shadow: 0 0 0 3px var(--teal-dark), 0 0 0 5px rgba(217,164,65,0.55), inset 0 0 14px rgba(0,0,0,0.5); }
+.wild-face {
+  background-image: radial-gradient(circle, rgba(217,164,65,0.55) 1.6px, transparent 1.8px), radial-gradient(circle, rgba(217,164,65,0.55) 1.6px, transparent 1.8px), radial-gradient(circle, rgba(217,164,65,0.55) 1.6px, transparent 1.8px), radial-gradient(circle, rgba(217,164,65,0.55) 1.6px, transparent 1.8px);
+  background-size: 12px 12px; background-repeat: no-repeat; background-position: 6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px);
+}
+.wild-face:not(.shuffling):not(.landed) .wild-emoji svg { animation: wheel-turn 14s linear infinite; }
+@keyframes wheel-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wild-face:not(.shuffling):not(.landed) .wild-emoji svg { animation: none; } }
+
 /* ---- Footer note ---- */
 .foot-note {
   margin: 18px 16px 0; font-size: 11.5px; color: var(--ink-soft); text-align: center; line-height: 1.6;
@@ -279,18 +358,18 @@ a { color: inherit; text-decoration: none; }
   <div class="hdr">
     <div class="hdr-eyebrow">RMS Design Files · Fleet Command</div>
     <div class="hdr-title">⚓ J.J.'s Engineering Academy</div>
-    <div class="hdr-sub">Step 1 beats perfection — pick a training deck and start.</div>
+    <div class="hdr-sub">Step 1 beats perfection. Just start.</div>
   </div>
 
   <div class="section">
-    <div class="section-label">🎴 Captain's Wild Card</div>
+    <div class="section-label">🧭 Start here</div>
     <div class="wild-card">
       <div class="wild-face" id="wild-face" aria-live="polite">
-        <div class="wild-emoji" id="wild-emoji">🎴</div>
+        <div class="wild-emoji" id="wild-emoji"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" fill="none" stroke="#D9A441" stroke-linecap="round"><circle cx="32" cy="32" r="19" stroke-width="4"/><g stroke-width="3.5"><path d="M32 4v56M4 32h56M12.2 12.2l39.6 39.6M51.8 12.2L12.2 51.8"/></g><circle cx="32" cy="32" r="19" stroke="#0E2A45" stroke-width="1.2"/><circle cx="32" cy="32" r="7" fill="#D9A441" stroke="#0E2A45" stroke-width="2"/><g fill="#D9A441" stroke="none"><circle cx="32" cy="5" r="3.2"/><circle cx="32" cy="59" r="3.2"/><circle cx="5" cy="32" r="3.2"/><circle cx="59" cy="32" r="3.2"/><circle cx="13" cy="13" r="3.2"/><circle cx="51" cy="13" r="3.2"/><circle cx="13" cy="51" r="3.2"/><circle cx="51" cy="51" r="3.2"/></g></svg></div>
         <div class="wild-name" id="wild-name">Can't decide where to start?</div>
         <div class="wild-step" id="wild-step">Let the Captain pick. One tap, one card, Step 1 only.</div>
       </div>
-      <button class="wild-btn" id="wild-draw" type="button">🎲 Draw My Wild Card</button>
+      <button class="wild-btn" id="wild-draw" type="button">⚓ Draw My Wild Card</button>
       <div class="wild-actions" id="wild-actions" hidden>
         <a class="wild-btn go" id="wild-go" href="#">Start Step 1 →</a>
         <button class="wild-swap" id="wild-swap" type="button">🔄 Swap card (1 left)</button>
@@ -300,13 +379,14 @@ a { color: inherit; text-decoration: none; }
   </div>
 
   <div class="section">
-    <div class="section-label">🧭 Voyage Progress</div>
     <div class="voyage-card">
       <div class="voyage-row">
-        <span>COMBINED FIXES LOGGED</span>
-        <span class="num" id="voyage-num">0 / 385</span>
+        <span>🧭 FIXES LOGGED — YOUR VOYAGE</span>
+        <span class="num" id="voyage-num">0 / 326</span>
       </div>
-      <div class="voyage-track"><div class="voyage-fill" id="voyage-fill" style="width:0%"></div></div>
+      <div class="voyage-track"><div class="voyage-fill" id="voyage-fill" style="width:0%"></div>
+        <span class="voyage-tick" style="left:25%"></span><span class="voyage-tick" style="left:50%"></span><span class="voyage-tick" style="left:75%"></span></div>
+      <div class="voyage-flag" id="voyage-flag"></div>
     </div>
   </div>
 
@@ -316,21 +396,27 @@ a { color: inherit; text-decoration: none; }
   </div>
 
   <div class="section">
-    <div class="section-label">🚢 Shipyard — Your Flagship</div>
-    <div class="ship-card" id="shipyard"></div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">⚓ The Fleet</div>
-    <div class="fleet" id="fleet"></div>
-  </div>
-
-  <div class="section">
     <div class="section-label">🛠️ Training Decks</div>
     <div class="missions" id="missions"></div>
   </div>
 
-  <div class="section">
+  <details class="fold" id="fold-map">
+    <summary><span class="fold-ico">🗺️</span><span class="fold-text"><div class="fold-title">Voyage Map</div><div class="fold-sum" id="sum-map">See how far each deck has sailed</div></span><span class="fold-arrow">›</span></summary>
+    <div class="fold-body"><div class="map-card" id="voyage-map"></div></div>
+  </details>
+
+  <details class="fold" id="fold-ship">
+    <summary><span class="fold-ico">🚢</span><span class="fold-text"><div class="fold-title">Your Flagship &amp; Fleet</div><div class="fold-sum" id="sum-ship">Watch your ship get built</div></span><span class="fold-arrow">›</span></summary>
+    <div class="fold-body">
+      <div class="ship-card" id="shipyard"></div>
+      <div class="fold-sub">⚓ The Fleet</div>
+      <div class="fleet" id="fleet"></div>
+    </div>
+  </details>
+
+  <details class="fold" id="fold-log">
+    <summary><span class="fold-ico">📋</span><span class="fold-text"><div class="fold-title">Ship's Log — Backup &amp; Restore</div><div class="fold-sum" id="log-sum">Save or restore progress</div></span><span class="fold-arrow">›</span></summary>
+    <div class="fold-body">
     <div class="log-card">
       <div class="log-title">📋 Ship's Log — Backup &amp; Restore</div>
       <div class="log-desc">
@@ -356,9 +442,12 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <div class="foot-note">
+  <details class="fold" id="fold-about">
+    <summary><span class="fold-ico">ℹ️</span><span class="fold-text"><div class="fold-title">Notes for Mum &amp; Dad</div><div class="fold-sum">How progress and backups work</div></span><span class="fold-arrow">›</span></summary>
+    <div class="fold-body"><div class="foot-note">
     Combined progress reading and backup cover S.S. Wordcraft (Writing Academy), Math Decoder,
     Number Sense Sketchbook, and The Drafting Room, which work when all local files are hosted
     together on the same site (e.g. Netlify Drop, GitHub Pages, or Vercel). Opened directly from
@@ -366,18 +455,23 @@ a { color: inherit; text-decoration: none; }
     to read across apps until it's online. Backup keys used: <code>writing-academy-v1</code>,
     <code>step1-bridge-progress-v1</code>, <code>number-sense-sketchbook-v1</code>, and
     <code>jj-drafting-room-v1</code>. The ship's name (<code>jj-hub-ship-v1</code>) is saved in the backup too.
+    Writing Academy's Boss Battles and badges are saved in the backup but are not counted in the progress bar
+    (it counts the 168 Writing Ladder rungs). The “opened from here” visit counts are not part of the backup.
+    <br><br>
+    Short stages: Writing missions and Drafting Room models are now split into short stages (never more than 5 steps in a row)
+    with a checkpoint between them. This is only how the apps show the steps. Saved progress and backups are unchanged.
     <br><br>
     The Number Theory Sketchbook and Combinatorics Sketchbook are hosted separately at
     <code>numbertheorysketchbook.vercel.app</code> and <code>combinatoricssketchbook.vercel.app</code>,
     so their progress isn't included in the Voyage Progress bar or in this page's export/import
-    backup — they each keep their own save data on their own site. The Combinatorics Sketchbook has
-    its own “Save a Backup” button in its Ship's Log (progress, Error Log and saved drawings), so back it up there.
+    backup — they each keep their own save data on their own site.
     <br><br>
     KVIS Proving Ground (ASEAN/SBS, KVIS &amp; GAT prep) is hosted separately at
     <code>kvis-proving-ground.vercel.app</code> and is still growing — all 8 teaching missions, the Shipyard,
     the Mock Exam Arena and the Self-Intro Bay essay practice are live, and more is landing in phases. Like the other separately-hosted decks, it keeps its
     own save data on its own site.
-  </div>
+  </div></div>
+  </details>
 
 </div>
 
@@ -391,9 +485,10 @@ a { color: inherit; text-decoration: none; }
       href: "writing-academy.html",
       emoji: "🖋️",
       name: "S.S. Wordcraft — Writing Academy",
-      step1: "Open World 1 and write just ONE sentence. A rough draft is a blueprint sketch, and sketches are allowed to be messy.",
-      desc: "11 worlds · 36 missions · climb the Writing Ladder rung by rung",
-      total: 252,
+      step1: "Open the Chief Engineer's Office and tap ONE answer. Level 1 is just a choice, and writing comes later, one rung at a time.",
+      desc: "7 worlds · 24 missions · each mission is 2 short stages (3 + 4 steps) · Boss Battles at the end",
+      total: 168,
+      valid: function (d) { return !!d.worlds && typeof d.worlds === "object"; },
       countDone: function (data) {
         if (!data || !data.worlds || typeof data.worlds !== "object") return 0;
         var n = 0;
@@ -407,7 +502,8 @@ a { color: inherit; text-decoration: none; }
         });
         return n;
       },
-      xp: function (data) { return data && typeof data.xp === "number" ? data.xp : 0; },
+      xp: function () { return 0; },
+      noXp: true,               // Writing Academy keeps no XP, only rungs climbed
       unit: "rungs"
     },
     {
@@ -416,8 +512,9 @@ a { color: inherit; text-decoration: none; }
       emoji: "⚙️",
       name: "Math Decoder",
       step1: "Fix just ONE thing on the ship. One rivet in place counts as progress.",
-      desc: "9 visual tools · 27 themed fixes across the ship",
-      total: 27,
+      desc: "17 visual tools · 52 themed fixes across the ship",
+      total: 52,
+      valid: function (d) { return !!d.stamps && typeof d.stamps === "object"; },
       countDone: function (data) {
         return data && data.stamps && typeof data.stamps === "object" ? Object.keys(data.stamps).length : 0;
       },
@@ -432,6 +529,7 @@ a { color: inherit; text-decoration: none; }
       step1: "Open the first chapter and try ONE example. Run a test, see what happens.",
       desc: "12 chapters · 60 topics · see numbers, pick a strategy, prove why it works",
       total: 60,
+      valid: function (d) { return !!d.topicsDone && typeof d.topicsDone === "object"; },
       countDone: function (data) {
         return data && data.topicsDone && typeof data.topicsDone === "object" ? Object.keys(data.topicsDone).length : 0;
       },
@@ -444,8 +542,9 @@ a { color: inherit; text-decoration: none; }
       emoji: "📐",
       name: "The Drafting Room",
       step1: "Open one blueprint folder and sketch the first model. Rough lines are fine, engineers revise.",
-      desc: "7 blueprint folders · sketch, table, graph & explain scientific models",
+      desc: "7 blueprint folders · 46 models · each model is 2 short stages of 4 steps",
       total: 46,
+      valid: function (d) { return !!d.models && typeof d.models === "object"; },
       countDone: function (data) {
         if (!data || !data.models || typeof data.models !== "object") return 0;
         var n = 0;
@@ -470,9 +569,9 @@ a { color: inherit; text-decoration: none; }
       href: "https://combinatoricssketchbook.vercel.app/",
       emoji: "🧮",
       name: "Combinatorics Sketchbook",
-      ship: "clipper", fleetNote: "Her ship, the Clipper Combinator, is built chapter by chapter in the sketchbook. Tap to visit her.",
+      ship: "clipper", fleetNote: "Dry dock — her ship is still a blueprint. Design coming later.",
       step1: "Open the first chapter and solve ONE counting puzzle. Count slowly, count your way.",
-      desc: "12 chapters · 4 Boss Battles · Master Map — counting, arrangements & choices, with hints on every question and its own Ship's Log backup"
+      desc: "Counting, arrangements & choices — a training manual for combinatorics"
     },
     {
       href: "https://kvis-proving-ground.vercel.app/",
@@ -823,10 +922,8 @@ a { color: inherit; text-decoration: none; }
       '<path d="M12,50 L188,50 Q180,64 166,66 L28,66 Q16,62 12,50 Z"/><rect x="30" y="32" width="34" height="18"/><rect x="40" y="20" width="10" height="12"/>' +
       '<rect x="78" y="40" width="22" height="10"/><rect x="104" y="40" width="22" height="10"/><path d="M146,50 L146,18 L176,36"/>',
     clipper:
-      '<path d="M12,58 L38,58 L38,52 L152,52 Q176,52 190,42 L192,46 Q182,66 156,72 L34,74 Q16,72 12,58 Z"/>' +
-      '<path d="M16,46 L38,46 L38,58 M26,22 L26,46 M100,6 L100,52 M146,14 L146,52 M178,46 L196,36"/>' +
-      '<path d="M10,26 L42,26 L40,44 L12,44 Z M82,24 L118,24 L116,50 L84,50 Z M82,10 L118,10 L116,22 L84,22 Z M130,28 L164,28 L162,50 L132,50 Z"/>' +
-      '<path d="M100,14 Q125,22 146,18" stroke-dasharray="2 2"/>'
+      '<path d="M20,56 L180,56 Q170,68 150,70 L40,70 Q26,66 20,56 Z"/><path d="M65,56 L65,10 M100,56 L100,6 M135,56 L135,10"/>' +
+      '<path d="M65,14 L65,52 L90,52 Z M100,10 L100,52 L128,52 Z M135,14 L135,52 L158,52 Z"/>'
   };
   function renderFleet() {
     var el = document.getElementById("fleet");
@@ -840,85 +937,129 @@ a { color: inherit; text-decoration: none; }
     }).join("");
   }
 
+  // ---- Next flag on the combined bar (25 / 50 / 75 / 100 %) ----
+  function renderFlag(done, total) {
+    var el = document.getElementById("voyage-flag");
+    if (!el || !total) return;
+    var marks = [25, 50, 75, 100], next = null;
+    for (var i = 0; i < marks.length; i++) {
+      var need = Math.ceil(total * marks[i] / 100);
+      if (done < need) { next = { pct: marks[i], more: need - done }; break; }
+    }
+    el.textContent = next
+      ? "🚩 Next flag at " + next.pct + "%: just " + next.more + " more " + (next.more === 1 ? "fix" : "fixes") + " to go."
+      : "🏁 Every flag reached. Full speed ahead!";
+  }
+
+  // ---- Voyage Map: one shipping lane per deck, plus a dot for every unit of work ----
+  function renderVoyageMap(stats) {
+    var el = document.getElementById("voyage-map");
+    if (!el) return;
+    var open = stats.filter(function (x) { return x.done < x.total; });
+    var near = open.slice().sort(function (a, b) { return (a.total - a.done) - (b.total - b.done); })[0];
+    var html = near
+      ? '<div class="map-near">🎯 <strong>Shortest road to a finish line:</strong> ' + near.app.emoji + ' ' + escHtml(near.app.name) +
+        ' — only ' + (near.total - near.done) + ' ' + unitWord(near.app.unit, near.total - near.done) + ' to go.</div>'
+      : '<div class="map-near">🏁 <strong>Every lane is finished.</strong> The whole fleet is home!</div>';
+    stats.forEach(function (x) {
+      var left = x.total - x.done, p = x.total ? Math.round(x.done / x.total * 100) : 0;
+      html += '<div class="lane"><div class="lane-head"><span>' + x.app.emoji + ' ' + escHtml(x.app.name) + '</span>' +
+        '<span class="togo' + (left ? '' : ' fin') + '">' + (left ? left + ' to go' : 'FINISHED 🎉') + '</span></div>' +
+        '<div class="lane-sea"><div class="lane-line"></div><div class="lane-done" style="width:' + p + '%"></div>' +
+        '<span class="lane-tick" style="left:25%"></span><span class="lane-tick" style="left:50%"></span><span class="lane-tick" style="left:75%"></span>' +
+        '<span class="lane-ship" style="left:' + p + '%">⛵</span><span class="lane-flag">🏁</span></div>' +
+        '<div class="lane-count">' + x.done + ' of ' + x.total + ' ' + x.app.unit + ' · ' + p + '%</div></div>';
+    });
+    html += '<div class="dots-title">Every dot is one thing you finished</div>';
+    stats.forEach(function (x) {
+      var dots = "";
+      if (x.app.key === "writing-academy-v1") {
+        // Writing shows one dot per mission (7 rungs each); a half dot means a mission is under way.
+        var missions = Math.round(x.total / 7);
+        for (var i = 0; i < missions; i++) {
+          var r = x.done - i * 7;
+          dots += '<span class="pdot' + (r >= 7 ? ' on' : r > 0 ? ' half' : '') + '"></span>';
+        }
+      } else {
+        for (var j = 0; j < x.total; j++) dots += '<span class="pdot' + (j < x.done ? ' on' : '') + '"></span>';
+      }
+      html += '<div class="dot-row"><div class="dot-label">' + x.app.emoji + '</div><div class="dot-grid">' + dots + '</div></div>';
+    });
+    html += '<div class="map-note">Writing: 1 dot = 1 mission. Others: 1 dot = 1 ' + 'fix, topic or model. ' +
+      'Number Theory, Combinatorics and KVIS Proving Ground keep their own maps on their own sites.</div>';
+    el.innerHTML = html;
+  }
+
+  var showAllDecks = false;
   function renderMissions() {
     var container = document.getElementById("missions");
     container.innerHTML = "";
     var totalDone = 0, totalAll = 0;
-    var deckFrac = {}, deckDone = {};
+    var deckFrac = {}, deckDone = {}, mapStats = [];
 
+    var rows = [];
     APPS.forEach(function (app) {
       var data = safeGet(app.key);
       var stats = readStats(app, data);
       var done = stats.done;
-      var xp = stats.xp;
       totalDone += done;
       totalAll += app.total;
       deckFrac[app.key] = app.total ? done / app.total : 0;
       deckDone[app.key] = done;
-
-      var card = document.createElement("div");
-      card.className = "mission-card";
-
-      var statsHtml;
-      if (data) {
-        statsHtml =
-          '<div class="mission-stats">' +
-          '<span class="stat"><strong>Lv ' + levelFromXp(xp) + '</strong></span>' +
-          '<span class="stat">' + xp + ' XP</span>' +
-          '<span class="stat"><strong>' + done + '</strong>/' + app.total + ' ' + app.unit + '</span>' +
-          '</div>';
-      } else {
-        statsHtml = '<div class="mission-stats is-empty">Not started yet' +
-          (storageOk ? '' : ' &mdash; progress unavailable in this context') + '</div>';
-      }
-
-      card.innerHTML =
-        '<div class="mission-top">' +
-          '<div class="mission-emoji">' + app.emoji + '</div>' +
-          '<div class="mission-info">' +
-            '<div class="mission-name">' + app.name + '</div>' +
-            '<div class="mission-desc">' + app.desc + '</div>' +
-          '</div>' +
-        '</div>' +
-        statsHtml +
-        visitsHtml(app.key) +
-        '<a class="mission-btn" data-deck="' + app.key + '" href="' + app.href + '">Launch Mission →</a>';
-
-      container.appendChild(card);
+      mapStats.push({ app: app, done: done, total: app.total });
+      var p = app.total ? Math.round(done / app.total * 100) : 0;
+      var meta = done >= app.total ? "✅ Finished!" : done > 0 ? done + " of " + app.total + " " + app.unit + " · " + (app.total - done) + " to go" : "Not started · Step 1 is easy";
+      rows.push({
+        rank: done >= app.total ? 2 : done > 0 ? 0 : 1,
+        html: '<div class="deck-row"><div class="deck-emoji">' + app.emoji + '</div><div class="deck-info">' +
+          '<div class="deck-name">' + app.name + '</div><div class="deck-meta">' + meta + '</div>' +
+          '<div class="deck-bar"><i style="width:' + p + '%"></i></div></div>' +
+          '<a class="deck-go" data-deck="' + app.key + '" href="' + app.href + '">' + (done > 0 && done < app.total ? "Go →" : done ? "Open" : "Start") + '</a></div>'
+      });
     });
-
     EXTERNAL_APPS.forEach(function (app) {
-      var card = document.createElement("div");
-      card.className = "mission-card";
-      if (app.comingSoon) card.style.opacity = "0.75";
-
-      var badgeText = app.comingSoon ? "Coming soon &middot; not deployed yet" : "Hosted separately &middot; new tab";
-      var btnHtml = app.comingSoon
-        ? '<span class="mission-btn" style="opacity:0.55; cursor:default;">Coming Soon</span>'
-        : '<a class="mission-btn" data-deck="' + app.href + '" href="' + app.href + '" target="_blank" rel="noopener">' + (app.btn || "Open Sketchbook ↗") + '</a>';
-
-      card.innerHTML =
-        '<div class="mission-top">' +
-          '<div class="mission-emoji">' + app.emoji + '</div>' +
-          '<div class="mission-info">' +
-            '<div class="mission-name">' + app.name + '</div>' +
-            '<div class="mission-desc">' + app.desc + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="mission-stats is-empty">' +
-          '<span class="mission-external-badge">' + badgeText + '</span>' +
-        '</div>' +
-        visitsHtml(app.href) +
-        btnHtml;
-      container.appendChild(card);
+      if (app.comingSoon) return;
+      rows.push({
+        rank: 1,
+        html: '<div class="deck-row"><div class="deck-emoji">' + app.emoji + '</div><div class="deck-info">' +
+          '<div class="deck-name">' + app.name + '</div><div class="deck-meta">Own site · opens in a new tab</div></div>' +
+          '<a class="deck-go" data-deck="' + app.href + '" href="' + app.href + '" target="_blank" rel="noopener">Open ↗</a></div>'
+      });
+    });
+    // Decks already under way come first, then new ones, then finished ones. Only 3 show at first.
+    var order = rows.map(function (r, i) { return { r: r, i: i }; });
+    order.sort(function (x, y) { return x.r.rank - y.r.rank || x.i - y.i; });
+    var SHOW_FIRST = 3, htmlRows = "";
+    order.forEach(function (o, n) {
+      if (n === SHOW_FIRST) htmlRows += '<div id="deck-extra"' + (showAllDecks ? '' : ' hidden') + ' class="deck-list" style="margin-top:8px">';
+      htmlRows += o.r.html;
+    });
+    if (order.length > SHOW_FIRST) {
+      htmlRows += '</div><button class="deck-more" id="deck-more" type="button">' +
+        (showAllDecks ? 'Show fewer ▴' : 'Show all ' + order.length + ' decks ▾') + '</button>';
+    }
+    container.innerHTML = '<div class="deck-list">' + htmlRows + '</div>';
+    var moreBtn = document.getElementById("deck-more");
+    if (moreBtn) moreBtn.addEventListener("click", function () {
+      showAllDecks = !showAllDecks;
+      document.getElementById("deck-extra").hidden = !showAllDecks;
+      moreBtn.textContent = showAllDecks ? "Show fewer ▴" : "Show all " + order.length + " decks ▾";
     });
 
     document.getElementById("voyage-num").textContent = totalDone + " / " + totalAll;
     var pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
     document.getElementById("voyage-fill").style.width = pct + "%";
+    renderFlag(totalDone, totalAll);
+    renderVoyageMap(mapStats);
     renderNudge();
     renderShipyard(deckFrac, deckDone);
     renderFleet();
+    var near = mapStats.filter(function (x) { return x.done < x.total; })
+      .sort(function (a, b) { return (a.total - a.done) - (b.total - b.done); })[0];
+    var sm = document.getElementById("sum-map");
+    if (sm) sm.textContent = near ? "Closest finish: " + near.app.name + " (" + (near.total - near.done) + " to go)" : "Every lane is finished!";
+    var ss = document.getElementById("sum-ship");
+    if (ss) { var f = document.querySelector(".ship-meter-text"); var mm = f && f.textContent.match(/ship \d+% built/); ss.textContent = mm ? "Your ship is " + mm[0].replace("ship ", "") : "Watch your ship get built"; }
   }
 
   function showStatus(msg, kind) {
@@ -1061,19 +1202,21 @@ a { color: inherit; text-decoration: none; }
         if (typeof raw !== "string") { try { raw = JSON.stringify(raw); } catch (err) { raw = ""; } }
         var parsedInner = null;
         try { parsedInner = JSON.parse(raw); } catch (err) { parsedInner = null; }
-        if (!parsedInner || typeof parsedInner !== "object") { skipped++; return; }
+        if (!parsedInner || typeof parsedInner !== "object" || (app.valid && !app.valid(parsedInner))) { skipped++; return; }
         clean.data[app.key] = raw;
         var st = readStats(app, parsedInner);
         rows.push(
           '<div class="preview-row">' + app.emoji + ' <strong>' + app.name + '</strong> — ' +
-          'Level ' + levelFromXp(st.xp) + ', ' + st.xp + ' XP, ' + st.done + '/' + app.total + ' ' + app.unit +
+          (app.noXp ? '' : 'Level ' + levelFromXp(st.xp) + ', ' + st.xp + ' XP, ') + st.done + '/' + app.total + ' ' + app.unit +
           '</div>'
         );
         var now = readStats(app, safeGet(app.key));
-        if (now.xp > st.xp) {
+        var moreHere = app.noXp ? now.done > st.done : now.xp > st.xp;
+        if (moreHere) {
           warnRows.push(
             '<div class="preview-row" style="color:var(--nudge-ink);">⚠ This device already has more progress in <strong>' +
-            app.name + '</strong> (' + now.xp + ' XP vs ' + st.xp + ' XP in the backup). Restoring will replace it.</div>'
+            app.name + '</strong> (' + (app.noXp ? now.done + ' ' + app.unit + ' vs ' + st.done + ' ' + app.unit : now.xp + ' XP vs ' + st.xp + ' XP') +
+            ' in the backup). Restoring will replace it.</div>'
           );
         }
       });
